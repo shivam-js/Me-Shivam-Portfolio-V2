@@ -51,7 +51,6 @@ const dockItems: DockItemConfig[] = [
     href: "/#skills",
     sectionId: "skills",
   },
-  { id: "about", label: "About", icon: User, href: "/#about", sectionId: "about" },
   {
     id: "github",
     label: "GitHub",
@@ -75,11 +74,18 @@ const dockItems: DockItemConfig[] = [
     external: true,
   },
   {
+    id: "about",
+    label: "About",
+    icon: User,
+    href: "/#about",
+    sectionId: "about",
+    separatorBefore: true,
+  },
+  {
     id: "cmdk",
     label: "Search (⌘K)",
     icon: Search,
     action: "cmdk",
-    separatorBefore: true,
   },
   {
     id: "theme",
