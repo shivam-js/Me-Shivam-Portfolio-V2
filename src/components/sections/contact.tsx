@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { ArrowUpRight, CheckCircle2, Loader2, Send } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile } from "@/lib/data";
 
 export function Contact() {
@@ -83,19 +83,6 @@ export function Contact() {
                 <span className="inline-flex items-center gap-2.5">
                   <FaGithub className="h-4 w-4 text-ink" />
                   github.com/shivam-js
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-muted" />
-              </a>
-
-              <a
-                href={profile.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex max-w-sm items-center justify-between rounded-lg border border-border bg-surface px-4 py-3 text-sm text-ink transition-colors hover:border-accent/40"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <FaXTwitter className="h-4 w-4 text-ink" />
-                  @Shivam_thisside
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-muted" />
               </a>

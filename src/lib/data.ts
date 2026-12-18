@@ -83,7 +83,6 @@ export const profile = {
   email: "",
   githubUrl: "https://github.com/shivam-js",
   linkedinUrl: "https://www.linkedin.com/in/shivamprasad2026",
-  twitterUrl: "https://x.com/Shivam_thisside",
   avatarUrl: "/images/profile.jpg",
   stats: [
     { value: "07", label: "Flagship AI + SDE systems" },

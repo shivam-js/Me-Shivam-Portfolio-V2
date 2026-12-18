@@ -16,7 +16,7 @@ import {
   Mail,
   GraduationCap,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile, projects } from "@/lib/data";
 
 export function CommandPalette() {
@@ -152,15 +152,6 @@ export function CommandPalette() {
           >
             <FaLinkedin className="h-4 w-4 text-muted" />
             <span>LinkedIn</span>
-            <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-muted" />
-          </Command.Item>
-          <Command.Item
-            onSelect={() =>
-              run(() => window.open(profile.twitterUrl, "_blank", "noopener"))
-            }
-          >
-            <FaXTwitter className="h-4 w-4 text-muted" />
-            <span>X / Twitter</span>
             <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-muted" />
           </Command.Item>
         </Command.Group>
