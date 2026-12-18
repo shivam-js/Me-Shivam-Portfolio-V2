@@ -34,7 +34,6 @@ interface DockItemConfig {
   sectionId?: string;
   action?: "theme" | "cmdk";
   separatorBefore?: boolean;
-  hideOnMobile?: boolean;
 }
 
 const dockItems: DockItemConfig[] = [
@@ -75,7 +74,6 @@ const dockItems: DockItemConfig[] = [
     icon: FaXTwitter,
     href: profile.twitterUrl,
     external: true,
-    hideOnMobile: true,
   },
   {
     id: "resume",
@@ -90,7 +88,6 @@ const dockItems: DockItemConfig[] = [
     icon: Search,
     action: "cmdk",
     separatorBefore: true,
-    hideOnMobile: true,
   },
   {
     id: "theme",
@@ -127,10 +124,22 @@ function DockIcon({
     return val - bounds.x - bounds.width / 2;
   });
 
-  // Smooth continuous magnification physics — zero React re-renders per mouse move
-  const sizeSync = useTransform(distance, [-130, -65, 0, 65, 130], [40, 46, 58, 46, 40]);
-  const liftSync = useTransform(distance, [-130, 0, 130], [0, -10, 0]);
-  const iconSync = useTransform(distance, [-130, 0, 130], [18, 24, 18]);
+  // Smooth continuous magnification physics — works on desktop hover AND mobile touch scrub
+  const sizeSync = useTransform(
+    distance,
+    isDesktop ? [-130, -65, 0, 65, 130] : [-95, -48, 0, 48, 95],
+    isDesktop ? [40, 46, 58, 46, 40] : [36, 42, 50, 42, 36]
+  );
+  const liftSync = useTransform(
+    distance,
+    isDesktop ? [-130, 0, 130] : [-95, 0, 95],
+    isDesktop ? [0, -10, 0] : [0, -5, 0]
+  );
+  const iconSync = useTransform(
+    distance,
+    isDesktop ? [-130, 0, 130] : [-95, 0, 95],
+    isDesktop ? [18, 24, 18] : [17, 22, 17]
+  );
 
   const springConfig = { mass: 0.12, stiffness: 260, damping: 18 };
   const size = useSpring(sizeSync, springConfig);
@@ -147,12 +156,12 @@ function DockIcon({
   const content = (
     <motion.div
       ref={ref}
-      style={isDesktop ? { width: size, height: size, y } : { width: 34, height: 34 }}
+      style={{ width: size, height: size, y }}
       onMouseEnter={() => isDesktop && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => isDesktop && setHovered(true)}
       onBlur={() => setHovered(false)}
-      className="relative flex items-center justify-center rounded-full border border-transparent text-ink/75 transition-colors hover:border-border hover:bg-surface-elevated hover:text-ink"
+      className="relative flex shrink-0 items-center justify-center rounded-full border border-transparent text-ink/75 transition-colors hover:border-border hover:bg-surface-elevated hover:text-ink"
     >
       {/* Floating spring tooltip (desktop only) */}
       <AnimatePresence>
@@ -174,7 +183,7 @@ function DockIcon({
       </AnimatePresence>
 
       <motion.span
-        style={isDesktop ? { width: iconScale, height: iconScale } : { width: 16, height: 16 }}
+        style={{ width: iconScale, height: iconScale }}
         className="flex items-center justify-center"
       >
         <Icon className="h-full w-full" />
@@ -302,47 +311,54 @@ export function FloatingDock() {
   return (
     <nav
       aria-label="Primary floating navigation"
-      className="fixed bottom-4 left-1/2 z-50 max-w-[calc(100vw-24px)] -translate-x-1/2 sm:bottom-6 sm:max-w-none"
+      className="fixed bottom-4 left-1/2 z-50 w-fit max-w-[calc(100vw-20px)] -translate-x-1/2 sm:bottom-6 sm:max-w-none"
     >
       <motion.div
         initial={{ y: 28, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        onMouseMove={(e) => isDesktop && mouseX.set(e.clientX)}
+        onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex h-[50px] items-center gap-0.5 rounded-full border px-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-[58px] sm:items-end sm:gap-1.5 sm:px-3 sm:pb-2 dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
+        onTouchStart={(e) => {
+          const touch = e.touches[0];
+          if (touch) mouseX.set(touch.clientX);
+        }}
+        onTouchMove={(e) => {
+          const touch = e.touches[0];
+          if (touch) mouseX.set(touch.clientX);
+        }}
+        onTouchEnd={() => mouseX.set(Infinity)}
+        onTouchCancel={() => mouseX.set(Infinity)}
+        className="flex h-[62px] max-w-full items-end overflow-hidden rounded-full border shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-[58px] sm:overflow-visible dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
         style={{
           background: "var(--dock-bg)",
           borderColor: "var(--dock-border)",
         }}
       >
-        {dockItems.map((item) => (
-          <div
-            key={item.id}
-            className={item.hideOnMobile ? "hidden sm:flex sm:items-center" : "flex items-center"}
-          >
-            {item.separatorBefore && (
-              <span
-                aria-hidden="true"
-                className={
-                  item.id === "cmdk"
-                    ? "mx-1 hidden h-6 w-px bg-border sm:mx-1.5 sm:block"
-                    : "mx-1 h-5 w-px bg-border sm:mx-1.5 sm:h-6"
-                }
-              />
-            )}
-            <DockIcon
-              item={item}
-              mouseX={mouseX}
-              isDesktop={isDesktop}
-              isActive={item.sectionId === activeSection}
-              resolvedTheme={resolvedTheme}
-              mounted={mounted}
-              onToggleTheme={handleToggleTheme}
-              onOpenCmdk={handleOpenCmdk}
-            />
+        <div className="no-scrollbar flex h-full w-full items-end overflow-x-auto overflow-y-hidden touch-pan-x [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] sm:w-auto sm:overflow-visible sm:[mask-image:none]">
+          <div className="flex h-full w-max items-end gap-1 px-4 pb-2 sm:gap-1.5 sm:px-3">
+            {dockItems.map((item) => (
+              <div key={item.id} className="flex shrink-0 items-center">
+                {item.separatorBefore && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-1 h-5 w-px shrink-0 bg-border sm:mx-1.5 sm:h-6"
+                  />
+                )}
+                <DockIcon
+                  item={item}
+                  mouseX={mouseX}
+                  isDesktop={isDesktop}
+                  isActive={item.sectionId === activeSection}
+                  resolvedTheme={resolvedTheme}
+                  mounted={mounted}
+                  onToggleTheme={handleToggleTheme}
+                  onOpenCmdk={handleOpenCmdk}
+                />
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </motion.div>
     </nav>
   );
