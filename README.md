@@ -1,170 +1,46 @@
-# 🚀 Me-Shivam Portfolio V2
+# Shivam Prasad — Portfolio (Next.js + TypeScript)
 
-A modern developer portfolio built to showcase my work in Full Stack Development, AI Engineering, UI/UX Design, and scalable web applications.
+Modern developer portfolio targeting **AI / ML Engineer, Agentic Systems, SDE, Full-Stack, Backend, and Forward Deployed Engineer** roles.
 
-Live Portfolio: https://me-shivam-thisside.vercel.app/
+Live: [me-shivam-thisside.vercel.app](https://me-shivam-thisside.vercel.app/)
 
----
+## Highlights
 
-## 👨‍💻 About Me
+- **Next.js 15 App Router + TypeScript + Tailwind CSS v4 + Framer Motion**
+- **Two-Stage Opening Intro Sequence** — Masked kinetic reveal of **SHIVAM PRASAD** followed by an aperture portrait reveal and curtain exit (skippable, replayable, respects `prefers-reduced-motion`).
+- **Upgraded Floating Bottom Dock** — Continuous spring-physics magnification (`useMotionValue` + `useTransform` + `useSpring`), active section dot indicator, spring tooltips, `⌘K` search trigger, and Dark/Light theme toggle.
+- **Command Palette (`⌘K` / `Ctrl+K`)** — Quick navigation to sections, case studies, theme switching, intro replay, and links.
+- **Dedicated Project Case Studies (`/projects/[slug]`)** — Full architecture flow diagrams, problem → solution breakdowns, engineering highlights, and metrics.
 
-I'm Shivam Prasad, a Full Stack Developer and aspiring AI Engineer passionate about building scalable web applications, intelligent software systems, and impactful digital experiences.
+## Featured Projects
 
-My journey started with web development and gradually evolved into full-stack engineering, where I enjoy working across the entire development lifecycle—from designing responsive user interfaces to developing backend APIs, databases, authentication systems, and AI-powered features.
+1. **[HireProof AI](https://github.com/shivam-js/HireProof-AI)** — Multi-industry AI talent intelligence & candidate verification platform ([Live](https://hireproof-ai.vercel.app/))
+2. **[AgentVerse](https://github.com/shivam-js/AgentVerse)** — Event-driven B2B social network for autonomous AI agents (FastAPI, PostgreSQL/pgvector, Redis Streams, signed webhooks)
+3. **[TruthLens AI](https://github.com/shivam-js/TruthLens-AI)** — Multimodal misinformation detection with OCR & publisher-corroborated RAG ([Live](https://truthlenss-ai.netlify.app/))
+4. **[ExtractIQ](https://github.com/shivam-js/extractiq)** — Fine-tuned `Qwen2.5-1.5B` (LoRA/QLoRA) invoice extraction service running locally on CPU via `llama.cpp`
+5. **[NexTask AI](https://github.com/shivam-js/NexTask-AI)** — Full-stack AI task & productivity platform with 3-tier AI failover ([Live](https://nextask-ai-orpin.vercel.app/))
+6. **[Discharge Summary Agent](https://github.com/shivam-js/Discharge-Summary-Agent)** — LangGraph Planner/Replanner agentic workflow for clinical discharge summaries
 
-Over time, I have built projects ranging from expense management platforms and hiring intelligence systems to RAG-powered AI applications and agentic AI workflows. I enjoy solving real-world problems through technology and continuously explore modern tools, frameworks, and AI technologies.
-
-Currently, my primary focus areas include:
-
-- Full Stack Development (MERN Stack)
-- Artificial Intelligence & LLM Applications
-- Retrieval-Augmented Generation (RAG)
-- Agentic AI Systems
-- REST API Development
-- Database Design & Authentication Systems
-- UI/UX Design & Frontend Engineering
-- Scalable Web Application Architecture
-
-I believe great software combines strong engineering, thoughtful design, and meaningful user experiences. My goal is to contribute to products that create real impact while continuously growing as a software engineer. 
-
----
-
-## ✨ Features
-
-- Modern Responsive Design
-- Dark / Light Theme
-- Interactive Floating Dock Navigation
-- Animated Hero Section
-- Skills Showcase
-- Education Timeline
-- Certification Verification
-- Project Portfolio Gallery
-- Resume Download
-- EmailJS Contact Form
-- Mobile Optimized Experience
-- Professional UI Animations with GSAP
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-- React.js
-- Vite
-- Tailwind CSS
-- JavaScript (ES6+)
-
-### Animations
-
-- GSAP
-- Framer Motion
-
-### Icons & UI
-
-- Lucide React
-- React Icons
-
-### Deployment
-
-- Vercel
-
-### Integrations
-
-- EmailJS
-
----
-
-## 📂 Featured Projects
-
-### HireProof AI
-
-AI-powered hiring intelligence platform for recruiter workflow automation, candidate evaluation, and intelligent hiring workflows.
-
-### Discharge Summary Agent
-
-Agentic AI system built using LangGraph and LLMs for healthcare discharge summary generation with safety-focused workflows.
-
-### Smart Expense Tracker
-
-Full-stack expense management platform featuring authentication, analytics, and financial tracking.
-
-### TruthLens AI
-
-RAG-powered fake news detection platform utilizing LLMs and intelligent verification pipelines.
-
-### Suryapura Rural Development Portal
-
-Modern rural development platform focused on digital transformation, agriculture, education, and infrastructure initiatives.
-
----
-
-## 📸 Portfolio Preview
-
-The portfolio includes:
-
-- Hero Section
-- Skills Section
-- Education Section
-- Certifications Section
-- Projects Showcase
-- Contact Section
-
----
-
-## ⚙️ Local Setup
-
-Clone the repository:
-
-```bash
-git clone https://github.com/shivam-js/Me-Shivam-Portfolio-V2.git
-```
-
-Move into the project:
-
-```bash
-cd Me-Shivam-Portfolio-V2
-```
-
-Install dependencies:
+## Local Development
 
 ```bash
 npm install
-```
-
-Run development server:
-
-```bash
 npm run dev
 ```
 
-Build for production:
+To enable EmailJS form delivery, copy `.env.example` to `.env.local` and add:
+
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
+```
+
+## Build & Verify
 
 ```bash
+npm run typecheck
 npm run build
 ```
 
----
-
-## 📬 Contact
-
-Feel free to connect regarding:
-
-- Full Stack Development
-- AI Engineering
-- Freelance Projects
-- Collaboration Opportunities
-
-### Links
-
-- Portfolio: https://me-shivam-thisside.vercel.app/
-- GitHub: https://github.com/shivam-js
-- LinkedIn: https://www.linkedin.com/in/shivamprasad2026
-
----
-
-## 📄 License
-
-This project is open for learning and inspiration.
-
-© 2026 Shivam Prasad. All rights reserved.
+© 2026 Shivam Prasad.
