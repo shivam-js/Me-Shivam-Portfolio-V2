@@ -92,7 +92,7 @@ export const profile = {
   stats: [
     { value: "06", label: "Flagship AI + SDE systems" },
     { value: "16+", label: "Public GitHub repositories" },
-    { value: "06", label: "Verified industry certs" },
+    { value: "03", label: "Verified industry certs" },
   ],
 };
 
@@ -644,9 +644,9 @@ export const education: EducationItem[] = [
     field: "Computer Science & Engineering",
     institution: "Babu Banarasi Das Northern India Institute of Technology",
     university: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
-    session: "2022 – 2026",
+    session: "2023 – 2026",
     scoreLabel: "CGPA",
-    scoreValue: "7.5 / 10",
+    scoreValue: "7.57 / 10",
     graduation: "2026",
   },
   {
@@ -668,27 +668,6 @@ export const certifications: CertificationItem[] = [
     year: "2026",
     pdfUrl: "/certificates/generative-ai-applications.pdf",
     verifyUrl: "https://coursera.org/verify/ZNF50ZSM9IZF",
-  },
-  {
-    title: "Building RAG Applications",
-    issuer: "IBM (Coursera)",
-    year: "2026",
-    pdfUrl: "/certificates/building-rag-applications.pdf",
-    verifyUrl: "https://www.coursera.org/account/accomplishments/verify/ZMXJG99F68YB",
-  },
-  {
-    title: "Foundations of UX Design",
-    issuer: "Google (Coursera)",
-    year: "2026",
-    pdfUrl: "/certificates/foundations-of-ux-design.pdf",
-    verifyUrl: "https://coursera.org/verify/X9WDHM0QXQN7",
-  },
-  {
-    title: "UX Design Process",
-    issuer: "Google (Coursera)",
-    year: "2026",
-    pdfUrl: "/certificates/ux-design-process.pdf",
-    verifyUrl: "https://coursera.org/verify/O5SMWB9O43BE",
   },
   {
     title: "MERN Stack Development & DSA",

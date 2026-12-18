@@ -34,6 +34,7 @@ interface DockItemConfig {
   sectionId?: string;
   action?: "theme" | "cmdk";
   separatorBefore?: boolean;
+  hideOnMobile?: boolean;
 }
 
 const dockItems: DockItemConfig[] = [
@@ -74,6 +75,7 @@ const dockItems: DockItemConfig[] = [
     icon: FaXTwitter,
     href: profile.twitterUrl,
     external: true,
+    hideOnMobile: true,
   },
   {
     id: "resume",
@@ -88,6 +90,7 @@ const dockItems: DockItemConfig[] = [
     icon: Search,
     action: "cmdk",
     separatorBefore: true,
+    hideOnMobile: true,
   },
   {
     id: "theme",
@@ -100,6 +103,7 @@ const dockItems: DockItemConfig[] = [
 function DockIcon({
   item,
   mouseX,
+  isDesktop,
   isActive,
   resolvedTheme,
   mounted,
@@ -108,6 +112,7 @@ function DockIcon({
 }: {
   item: DockItemConfig;
   mouseX: MotionValue<number>;
+  isDesktop: boolean;
   isActive: boolean;
   resolvedTheme: string | undefined;
   mounted: boolean;
@@ -142,16 +147,16 @@ function DockIcon({
   const content = (
     <motion.div
       ref={ref}
-      style={{ width: size, height: size, y }}
-      onMouseEnter={() => setHovered(true)}
+      style={isDesktop ? { width: size, height: size, y } : { width: 34, height: 34 }}
+      onMouseEnter={() => isDesktop && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      onFocus={() => isDesktop && setHovered(true)}
       onBlur={() => setHovered(false)}
       className="relative flex items-center justify-center rounded-full border border-transparent text-ink/75 transition-colors hover:border-border hover:bg-surface-elevated hover:text-ink"
     >
-      {/* Floating spring tooltip */}
+      {/* Floating spring tooltip (desktop only) */}
       <AnimatePresence>
-        {hovered && (
+        {isDesktop && hovered && (
           <motion.span
             initial={{ opacity: 0, y: 6, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -169,7 +174,7 @@ function DockIcon({
       </AnimatePresence>
 
       <motion.span
-        style={{ width: iconScale, height: iconScale }}
+        style={isDesktop ? { width: iconScale, height: iconScale } : { width: 16, height: 16 }}
         className="flex items-center justify-center"
       >
         <Icon className="h-full w-full" />
@@ -180,7 +185,7 @@ function DockIcon({
         <motion.span
           layoutId="dock-active-dot"
           transition={{ type: "spring", stiffness: 380, damping: 28 }}
-          className="absolute -bottom-1 h-1 w-1 rounded-full bg-accent"
+          className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-accent sm:-bottom-1"
         />
       )}
     </motion.div>
@@ -241,11 +246,17 @@ export function FloatingDock() {
   const mouseX = useMotionValue(Infinity);
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
   const [activeSection, setActiveSection] = useState<string>("home");
   const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
+    const mq = window.matchMedia("(min-width: 640px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -291,31 +302,39 @@ export function FloatingDock() {
   return (
     <nav
       aria-label="Primary floating navigation"
-      className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 sm:bottom-6"
+      className="fixed bottom-4 left-1/2 z-50 max-w-[calc(100vw-24px)] -translate-x-1/2 sm:bottom-6 sm:max-w-none"
     >
       <motion.div
         initial={{ y: 28, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        onMouseMove={(e) => mouseX.set(e.clientX)}
+        onMouseMove={(e) => isDesktop && mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="flex h-[58px] items-end gap-1 rounded-full border px-2.5 pb-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:gap-1.5 sm:px-3 dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
+        className="flex h-[50px] items-center gap-0.5 rounded-full border px-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-[58px] sm:items-end sm:gap-1.5 sm:px-3 sm:pb-2 dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
         style={{
           background: "var(--dock-bg)",
           borderColor: "var(--dock-border)",
         }}
       >
         {dockItems.map((item) => (
-          <div key={item.id} className="flex items-center">
+          <div
+            key={item.id}
+            className={item.hideOnMobile ? "hidden sm:flex sm:items-center" : "flex items-center"}
+          >
             {item.separatorBefore && (
               <span
                 aria-hidden="true"
-                className="mx-1 h-6 w-px bg-border sm:mx-1.5"
+                className={
+                  item.id === "cmdk"
+                    ? "mx-1 hidden h-6 w-px bg-border sm:mx-1.5 sm:block"
+                    : "mx-1 h-5 w-px bg-border sm:mx-1.5 sm:h-6"
+                }
               />
             )}
             <DockIcon
               item={item}
               mouseX={mouseX}
+              isDesktop={isDesktop}
               isActive={item.sectionId === activeSection}
               resolvedTheme={resolvedTheme}
               mounted={mounted}

@@ -109,7 +109,7 @@ export function IntroSequence() {
                     className="eyebrow mb-6 flex items-center gap-2.5"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-accent animate-subtle-pulse" />
-                    Portfolio · 2026
+                    Portfolio · 2027
                   </motion.span>
 
                   <h1
