@@ -54,7 +54,7 @@ export interface CertificationItem {
   issuer: string;
   year: string;
   pdfUrl: string;
-  verifyUrl: string;
+  verifyUrl?: string;
 }
 
 export const SITE_URL = "https://me-shivam-thisside.vercel.app";
@@ -92,7 +92,7 @@ export const profile = {
   stats: [
     { value: "06", label: "Flagship AI + SDE systems" },
     { value: "16+", label: "Public GitHub repositories" },
-    { value: "03", label: "Verified industry certs" },
+    { value: "12", label: "Verified industry certs" },
   ],
 };
 
@@ -663,11 +663,74 @@ export const education: EducationItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    title: "Agentic AI with LangChain and LangGraph",
+    issuer: "IBM (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/AgenticAI-LangChain-LanGraph-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/WS8TEXEXVR80",
+  },
+  {
+    title: "Build AI Agents using MCP",
+    issuer: "IBM (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/AI-Agents-MCP-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/WY634XTHHD9K",
+  },
+  {
+    title: "Advanced RAG with Vector Databases and Retrievers",
+    issuer: "IBM (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/AdvancedRAG-VectorDB-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/KLWNDLFUYHPX",
+  },
+  {
+    title: "Build Multimodal Generative AI Applications",
+    issuer: "IBM (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/Multimodal-GenAI-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/WMHNNL6J2ZO2",
+  },
+  {
+    title: "AI for All: From Basics to GenAI Practice",
+    issuer: "NVIDIA",
+    year: "2026",
+    pdfUrl: "/certificates/Nvidia-AI-for-All-Certification.pdf",
+    verifyUrl: "https://learn.nvidia.com/",
+  },
+  {
+    title: "Introduction to Networking",
+    issuer: "NVIDIA",
+    year: "2026",
+    pdfUrl: "/certificates/Nvidia-Networking-Certification.pdf",
+    verifyUrl: "https://learn.nvidia.com/",
+  },
+  {
     title: "Generative AI Applications",
     issuer: "IBM (Coursera)",
     year: "2026",
     pdfUrl: "/certificates/generative-ai-applications.pdf",
     verifyUrl: "https://coursera.org/verify/ZNF50ZSM9IZF",
+  },
+  {
+    title: "Artificial Intelligence Essentials",
+    issuer: "Univ. of Pennsylvania (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/AI-Essentials-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/AJCR7OZ4TTAR",
+  },
+  {
+    title: "SQL Foundations",
+    issuer: "Microsoft (Coursera)",
+    year: "2026",
+    pdfUrl: "/certificates/SQL-Certification.pdf",
+    verifyUrl: "https://coursera.org/verify/PMO7PL84Q4MA",
+  },
+  {
+    title: "Full Stack Python & Django Framework",
+    issuer: "Udemy · 74 Hours",
+    year: "2026",
+    pdfUrl: "/certificates/Full-Stack-Development-Udemy.pdf",
+    verifyUrl: "https://ude.my/UC-5ed8eb80-fb20-423f-8ab5-049e38109841",
   },
   {
     title: "MERN Stack Development & DSA",
@@ -677,11 +740,11 @@ export const certifications: CertificationItem[] = [
     verifyUrl: "https://shapemyskills.in/e-certificate/68d12eef8ae46067417c34b0",
   },
   {
-    title: "Innovation & Design Thinking",
-    issuer: "Kalam Pragati × ERA Foundation",
-    year: "2025",
-    pdfUrl: "/certificates/innovation-design-thinking.pdf",
-    verifyUrl: "https://kalampragati.com/kalam-pragati-course-certificate-verification/",
+    title: "EF SET English Certificate (C2 Proficient · 76/100)",
+    issuer: "EF SET",
+    year: "2026",
+    pdfUrl: "/certificates/EF%20SET%20Certificate.pdf",
+    verifyUrl: "https://cert.efset.org/iZWUB4",
   },
 ];
 

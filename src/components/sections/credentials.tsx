@@ -96,14 +96,16 @@ export function Credentials() {
                   >
                     PDF <ArrowUpRight className="h-3 w-3" />
                   </a>
-                  <a
-                    href={cert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ink"
-                  >
-                    Verify <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ink"
+                    >
+                      Verify <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
