@@ -65,7 +65,7 @@ export const profile = {
   lastName: "Prasad",
   initials: "SP",
   roleLabel: "AI & Software Engineer",
-  status: "Open to AI Engineer, SDE & Full-Stack Roles · 2026",
+  status: "Open to AI Engineer, SDE & Full-Stack Roles · 2027",
   tagline: "I build production AI systems and full-stack software that actually ship.",
   subtagline:
     "CS graduate engineering end-to-end agentic workflows, RAG pipelines, fine-tuned local LLMs, and scalable web applications — from backend distributed architecture to refined interfaces.",
