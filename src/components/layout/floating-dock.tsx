@@ -110,26 +110,30 @@ function DockIcon({
     return val - bounds.x - bounds.width / 2;
   });
 
-  // Smooth continuous magnification physics — works on desktop hover AND mobile touch scrub
-  const sizeSync = useTransform(
+  // Smooth horizontal capsule magnification: wider focused icon with crisp centered proportions
+  const restW = isDesktop ? (isActive ? 48 : 36) : isActive ? 42 : 34;
+  const nearW = isDesktop ? (isActive ? 54 : 42) : isActive ? 46 : 38;
+  const focusW = isDesktop ? 66 : 54;
+
+  const widthSync = useTransform(
     distance,
-    isDesktop ? [-130, -65, 0, 65, 130] : [-95, -48, 0, 48, 95],
-    isDesktop ? [40, 46, 58, 46, 40] : [36, 42, 50, 42, 36]
+    isDesktop ? [-120, -60, 0, 60, 120] : [-90, -45, 0, 45, 90],
+    [restW, nearW, focusW, nearW, restW]
   );
-  const liftSync = useTransform(
+  const heightSync = useTransform(
     distance,
-    isDesktop ? [-130, 0, 130] : [-95, 0, 95],
-    isDesktop ? [0, -10, 0] : [0, -5, 0]
+    isDesktop ? [-120, 0, 120] : [-90, 0, 90],
+    isDesktop ? [38, 42, 38] : [34, 38, 34]
   );
   const iconSync = useTransform(
     distance,
-    isDesktop ? [-130, 0, 130] : [-95, 0, 95],
-    isDesktop ? [18, 24, 18] : [17, 22, 17]
+    isDesktop ? [-120, 0, 120] : [-90, 0, 90],
+    isDesktop ? [16, 19, 16] : [15, 18, 15]
   );
 
-  const springConfig = { mass: 0.12, stiffness: 260, damping: 18 };
-  const size = useSpring(sizeSync, springConfig);
-  const y = useSpring(liftSync, springConfig);
+  const springConfig = { mass: 0.12, stiffness: 280, damping: 20 };
+  const width = useSpring(widthSync, springConfig);
+  const height = useSpring(heightSync, springConfig);
   const iconScale = useSpring(iconSync, springConfig);
 
   const Icon =
@@ -142,12 +146,16 @@ function DockIcon({
   const content = (
     <motion.div
       ref={ref}
-      style={{ width: size, height: size, y }}
+      style={{ width, height }}
       onMouseEnter={() => isDesktop && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => isDesktop && setHovered(true)}
       onBlur={() => setHovered(false)}
-      className="relative flex shrink-0 items-center justify-center rounded-full border border-transparent text-ink/75 transition-colors hover:border-border hover:bg-surface-elevated hover:text-ink"
+      className={`relative flex shrink-0 items-center justify-center rounded-full border transition-colors ${
+        isActive
+          ? "border-accent/25 bg-accent/10 text-ink"
+          : "border-transparent text-ink/75 hover:border-border hover:bg-surface-elevated hover:text-ink"
+      }`}
     >
       {/* Floating spring tooltip (desktop only) */}
       <AnimatePresence>
@@ -170,7 +178,7 @@ function DockIcon({
 
       <motion.span
         style={{ width: iconScale, height: iconScale }}
-        className="flex items-center justify-center"
+        className={`flex items-center justify-center ${isActive ? "-translate-y-[2px]" : ""}`}
       >
         <Icon className="h-full w-full" />
       </motion.span>
@@ -180,7 +188,7 @@ function DockIcon({
         <motion.span
           layoutId="dock-active-dot"
           transition={{ type: "spring", stiffness: 380, damping: 28 }}
-          className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-accent sm:-bottom-1"
+          className="absolute bottom-[4px] h-1 w-1 rounded-full bg-accent"
         />
       )}
     </motion.div>
@@ -364,7 +372,7 @@ export function FloatingDock() {
         }}
         onTouchEnd={() => mouseX.set(Infinity)}
         onTouchCancel={() => mouseX.set(Infinity)}
-        className="flex h-[62px] max-w-full items-end overflow-hidden rounded-full border shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-[58px] sm:overflow-visible dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
+        className="flex h-[52px] max-w-full items-center justify-center overflow-hidden rounded-full border shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-[54px] sm:overflow-visible dark:shadow-[0_14px_48px_rgba(0,0,0,0.55)]"
         style={{
           background: "var(--dock-bg)",
           borderColor: "var(--dock-border)",
@@ -372,9 +380,9 @@ export function FloatingDock() {
       >
         <div
           ref={scrollRef}
-          className="no-scrollbar flex h-full w-full items-end overflow-x-auto overflow-y-hidden touch-pan-x [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] sm:w-auto sm:overflow-visible sm:[mask-image:none]"
+          className="no-scrollbar flex h-full w-full items-center justify-start overflow-x-auto overflow-y-hidden touch-pan-x [mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%-12px),transparent)] sm:w-auto sm:justify-center sm:overflow-visible sm:[mask-image:none]"
         >
-          <div className="flex h-full w-max items-end gap-1 px-4 pb-2 sm:gap-1.5 sm:px-3">
+          <div className="mx-auto flex h-full w-max items-center justify-center gap-1 px-2.5 sm:gap-1.5 sm:px-3">
             {dockItems.map((item) => (
               <div
                 key={item.id}
