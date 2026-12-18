@@ -35,6 +35,13 @@ interface DockItemConfig {
 
 const dockItems: DockItemConfig[] = [
   {
+    id: "about",
+    label: "About",
+    icon: User,
+    href: "/#about",
+    sectionId: "about",
+  },
+  {
     id: "projects",
     label: "Projects",
     icon: FolderKanban,
@@ -61,13 +68,6 @@ const dockItems: DockItemConfig[] = [
     icon: FaLinkedin,
     href: profile.linkedinUrl,
     external: true,
-  },
-  {
-    id: "about",
-    label: "About",
-    icon: User,
-    href: "/#about",
-    sectionId: "about",
   },
   {
     id: "cmdk",
@@ -276,7 +276,7 @@ export function FloatingDock() {
       }
 
       if (vh + scrollY >= docHeight - 40) {
-        setActiveSection("about");
+        setActiveSection("skills");
         return;
       }
 
@@ -295,7 +295,7 @@ export function FloatingDock() {
         current === "home"
           ? ""
           : current === "credentials" || current === "contact"
-            ? "about"
+            ? "skills"
             : current
       );
     };
