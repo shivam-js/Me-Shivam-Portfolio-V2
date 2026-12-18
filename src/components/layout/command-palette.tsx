@@ -14,7 +14,6 @@ import {
   User,
   Wrench,
   Mail,
-  FileText,
   GraduationCap,
 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
@@ -133,15 +132,6 @@ export function CommandPalette() {
           >
             <Play className="h-4 w-4 text-muted" />
             <span>Replay Intro Animation</span>
-          </Command.Item>
-          <Command.Item
-            onSelect={() =>
-              run(() => window.open(profile.resumeViewUrl, "_blank", "noopener"))
-            }
-          >
-            <FileText className="h-4 w-4 text-muted" />
-            <span>View Resume</span>
-            <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-muted" />
           </Command.Item>
         </Command.Group>
 

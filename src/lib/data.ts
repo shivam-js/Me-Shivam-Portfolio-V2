@@ -84,10 +84,6 @@ export const profile = {
   githubUrl: "https://github.com/shivam-js",
   linkedinUrl: "https://www.linkedin.com/in/shivamprasad2026",
   twitterUrl: "https://x.com/Shivam_thisside",
-  resumeViewUrl:
-    "https://drive.google.com/file/d/1-6tmkqODfySaYDjUqdKwJaHL69ViNzAG/view?usp=drivesdk",
-  resumeDownloadUrl:
-    "https://drive.google.com/uc?export=download&id=1-6tmkqODfySaYDjUqdKwJaHL69ViNzAG",
   avatarUrl: "/images/profile.jpg",
   stats: [
     { value: "06", label: "Flagship AI + SDE systems" },

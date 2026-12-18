@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, FileDown, Play, Search } from "lucide-react";
+import { ArrowRight, Play, Search } from "lucide-react";
 import { profile } from "@/lib/data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -126,18 +126,8 @@ export function Hero() {
             </a>
 
             <a
-              href={profile.resumeViewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-canvas px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
-            >
-              <FileDown className="h-4 w-4" />
-              Resume
-            </a>
-
-            <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-canvas px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
             >
               Let&apos;s connect →
             </a>

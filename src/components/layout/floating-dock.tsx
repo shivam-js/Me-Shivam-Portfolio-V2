@@ -17,7 +17,6 @@ import {
   FolderKanban,
   Wrench,
   User,
-  FileText,
   Moon,
   Sun,
   Search,
@@ -73,13 +72,6 @@ const dockItems: DockItemConfig[] = [
     label: "X / Twitter",
     icon: FaXTwitter,
     href: profile.twitterUrl,
-    external: true,
-  },
-  {
-    id: "resume",
-    label: "Resume",
-    icon: FileText,
-    href: profile.resumeViewUrl,
     external: true,
   },
   {

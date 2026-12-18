@@ -32,14 +32,6 @@ export function Footer() {
           >
             X
           </a>
-          <a
-            href={profile.resumeViewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-ink"
-          >
-            Resume
-          </a>
         </div>
       </div>
     </footer>
