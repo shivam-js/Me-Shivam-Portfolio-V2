@@ -13,7 +13,6 @@ import {
 } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
-  House,
   FolderKanban,
   Wrench,
   User,
@@ -21,7 +20,7 @@ import {
   Sun,
   Search,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile } from "@/lib/data";
 
 interface DockItemConfig {
@@ -32,11 +31,9 @@ interface DockItemConfig {
   external?: boolean;
   sectionId?: string;
   action?: "theme" | "cmdk";
-  separatorBefore?: boolean;
 }
 
 const dockItems: DockItemConfig[] = [
-  { id: "home", label: "Home", icon: House, href: "/#home", sectionId: "home" },
   {
     id: "projects",
     label: "Projects",
@@ -57,7 +54,6 @@ const dockItems: DockItemConfig[] = [
     icon: FaGithub,
     href: profile.githubUrl,
     external: true,
-    separatorBefore: true,
   },
   {
     id: "linkedin",
@@ -67,19 +63,11 @@ const dockItems: DockItemConfig[] = [
     external: true,
   },
   {
-    id: "x",
-    label: "X / Twitter",
-    icon: FaXTwitter,
-    href: profile.twitterUrl,
-    external: true,
-  },
-  {
     id: "about",
     label: "About",
     icon: User,
     href: "/#about",
     sectionId: "about",
-    separatorBefore: true,
   },
   {
     id: "cmdk",
@@ -255,7 +243,7 @@ export function FloatingDock() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
-  const [activeSection, setActiveSection] = useState<string>("home");
+  const [activeSection, setActiveSection] = useState<string>("");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -283,7 +271,7 @@ export function FloatingDock() {
       const docHeight = document.documentElement.scrollHeight;
 
       if (scrollY < 40) {
-        setActiveSection("home");
+        setActiveSection("");
         return;
       }
 
@@ -293,7 +281,7 @@ export function FloatingDock() {
       }
 
       const anchorY = vh * 0.35;
-      let current = "home";
+      let current = "";
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -304,7 +292,11 @@ export function FloatingDock() {
       }
 
       setActiveSection(
-        current === "credentials" || current === "contact" ? "about" : current
+        current === "home"
+          ? ""
+          : current === "credentials" || current === "contact"
+            ? "about"
+            : current
       );
     };
 
@@ -389,12 +381,6 @@ export function FloatingDock() {
                 data-dock-section={item.sectionId}
                 className="flex shrink-0 items-center"
               >
-                {item.separatorBefore && (
-                  <span
-                    aria-hidden="true"
-                    className="mx-1 h-5 w-px shrink-0 bg-border sm:mx-1.5 sm:h-6"
-                  />
-                )}
                 <DockIcon
                   item={item}
                   mouseX={mouseX}

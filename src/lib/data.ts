@@ -86,8 +86,8 @@ export const profile = {
   twitterUrl: "https://x.com/Shivam_thisside",
   avatarUrl: "/images/profile.jpg",
   stats: [
-    { value: "06", label: "Flagship AI + SDE systems" },
-    { value: "16+", label: "Public GitHub repositories" },
+    { value: "07", label: "Flagship AI + SDE systems" },
+    { value: "17+", label: "Public GitHub repositories" },
     { value: "12", label: "Verified industry certs" },
   ],
 };
@@ -123,16 +123,92 @@ export const about = {
 
 /**
  * Exact confirmed order:
- * 1. HireProof-AI
- * 2. AgentVerse
- * 3. TruthLens-AI
- * 4. ExtractIQ
- * 5. NexTask-AI
- * 6. Discharge Summary Agent
+ * 1. DocReady
+ * 2. HireProof-AI
+ * 3. AgentVerse
+ * 4. TruthLens-AI
+ * 5. ExtractIQ
+ * 6. NexTask-AI
+ * 7. Discharge Summary Agent
  */
 export const projects: ProjectItem[] = [
   {
     order: "01",
+    slug: "docready",
+    title: "DocReady",
+    shortTitle: "DocReady",
+    category: "Full-Stack AI",
+    roleTag: "On-Device CV · WASM · Gemini API",
+    year: "2026",
+    status: "Live",
+    tagline:
+      "Privacy-first, bilingual (EN/हिन्दी) web app that fixes exam, job & visa photos, signatures, and thumb impressions to exact pixel & KB limits — powered by on-device MediaPipe CV + Gemini PDF rule extraction.",
+    summary:
+      "Eliminates portal rejections without ever uploading sensitive ID photos or signatures to a server. Runs MediaPipe BlazeFace, Selfie Segmenter, a custom Canvas CV classifier, adaptive shadow removal, and exact KB binary-search compression directly in the browser via WebAssembly — paired with an optional Vercel serverless Gemini endpoint that extracts verifiable rules from uploaded notification PDFs.",
+    image: "/images/projects/docready.png",
+    visualType: "image",
+    tech: [
+      "React 19",
+      "TypeScript",
+      "MediaPipe WASM",
+      "Computer Vision",
+      "Gemini API",
+      "Vercel Serverless",
+      "Tailwind CSS v4",
+      "JSZip",
+    ],
+    metrics: [
+      { label: "Processing", value: "100% On-Device" },
+      { label: "Presets", value: "36 Exam & Visa Rules" },
+      { label: "Languages", value: "English / हिन्दी" },
+    ],
+    githubUrl: "https://github.com/shivam-js/DocReady",
+    liveUrl: "https://docreadyin.vercel.app/",
+    highlights: [
+      "On-device auto-detection combines MediaPipe BlazeFace (230 KB WASM) with a custom Canvas CV classifier that analyzes ink bounding-box geometry, hue, and ridge oscillation density to distinguish Photos, Signatures, and Thumb Impressions.",
+      "Background cleanup runs MediaPipe Selfie Segmenter (249 KB local WASM) to isolate portraits from messy indoor/street backgrounds and composite onto pure #FFFFFF with soft edge feathering.",
+      "Exact pixel & KB compressor binary-searches the sharpest JPEG quality within [minKB, maxKB] and inserts standards-compliant JPEG COM (0xFFFE) padding bytes when crisp small images fall under minKB.",
+      "Includes 36 searchable presets across Indian exams, State PSCs, ID/Passport, and Global Visas with live pass/fail quality checks, independent Name & Date strips, 300 DPI A4 print sheets, and client-side ZIP form packs.",
+      "Optional Read Notice PDF endpoint (api/extract-notice.ts) calls Gemini 3.5 Flash-Lite server-side with strict JSON schema output, store: false, and verbatim source quotes so users verify every rule before applying.",
+    ],
+    challenges: [
+      {
+        challenge: "Sensitive ID photos and signatures must not be uploaded to third-party servers.",
+        solution:
+          "Moved face detection, segmentation, shadow removal, quality checks, and ZIP bundling entirely into local WASM + Canvas.",
+      },
+      {
+        challenge: "Small sharp signatures often drop below portal minKB thresholds during JPEG encoding.",
+        solution:
+          "Implemented binary-search quality targeting plus standards-compliant JPEG COM (0xFFFE) padding bytes with zero blur.",
+      },
+      {
+        challenge: "Users struggle to parse dense official PDF notifications for exact photo/signature rules.",
+        solution:
+          "Added a Vercel serverless Gemini route that returns structured JSON rules alongside verbatim quoted evidence.",
+      },
+    ],
+    architecture: [
+      {
+        title: "Local Upload & CV",
+        detail: "MediaPipe BlazeFace WASM + custom Canvas classifier auto-detects Photo, Signature, or Thumb.",
+      },
+      {
+        title: "Segment & Clean",
+        detail: "Selfie Segmenter removes backgrounds to #FFFFFF; adaptive grid erases paper shadows on scans.",
+      },
+      {
+        title: "Exact KB Packer",
+        detail: "Smart face-centered crop, Name/Date strips, and binary-search JPEG compression with COM padding.",
+      },
+      {
+        title: "Notice PDF AI",
+        detail: "Optional Vercel serverless Gemini 3.5 Flash-Lite route extracts verifiable JSON rules (store: false).",
+      },
+    ],
+  },
+  {
+    order: "02",
     slug: "hireproof-ai",
     title: "HireProof AI",
     shortTitle: "HireProof-AI",
@@ -208,7 +284,7 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    order: "02",
+    order: "03",
     slug: "agentverse",
     title: "AgentVerse",
     shortTitle: "AgentVerse",
@@ -281,7 +357,7 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    order: "03",
+    order: "04",
     slug: "truthlens-ai",
     title: "TruthLens AI",
     shortTitle: "TruthLens-AI",
@@ -351,7 +427,7 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    order: "04",
+    order: "05",
     slug: "extractiq",
     title: "ExtractIQ",
     shortTitle: "ExtractIQ",
@@ -420,7 +496,7 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    order: "05",
+    order: "06",
     slug: "nextask-ai",
     title: "NexTask AI",
     shortTitle: "NexTask-AI",
@@ -490,7 +566,7 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    order: "06",
+    order: "07",
     slug: "discharge-summary-agent",
     title: "Discharge Summary Agent",
     shortTitle: "Discharge Agent",

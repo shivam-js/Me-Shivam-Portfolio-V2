@@ -71,7 +71,7 @@ export function CommandPalette() {
           </Command.Item>
           <Command.Item onSelect={() => run(() => router.push("/#projects"))}>
             <FolderKanban className="h-4 w-4 text-muted" />
-            <span>Projects (06)</span>
+            <span>Projects (07)</span>
           </Command.Item>
           <Command.Item onSelect={() => run(() => router.push("/#skills"))}>
             <Wrench className="h-4 w-4 text-muted" />

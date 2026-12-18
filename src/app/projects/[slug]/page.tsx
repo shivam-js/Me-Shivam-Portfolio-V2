@@ -61,7 +61,7 @@ export default async function ProjectCaseStudyPage({
           <header className="mt-8 border-b border-border pb-8">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
               <span className="rounded border border-border bg-surface px-2 py-0.5 text-ink">
-                {project.order} / 06
+                {project.order} / 0{projects.length}
               </span>
               <span className="text-accent">{project.category}</span>
               <span className="text-muted">·</span>
