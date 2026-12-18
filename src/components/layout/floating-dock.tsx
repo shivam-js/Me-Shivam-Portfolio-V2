@@ -13,15 +13,16 @@ import {
 } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
+  House,
+  User,
   FolderKanban,
   Wrench,
-  User,
+  GraduationCap,
+  Mail,
   Moon,
   Sun,
   Search,
 } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { profile } from "@/lib/data";
 
 interface DockItemConfig {
   id: string;
@@ -34,6 +35,13 @@ interface DockItemConfig {
 }
 
 const dockItems: DockItemConfig[] = [
+  {
+    id: "home",
+    label: "Home",
+    icon: House,
+    href: "/#home",
+    sectionId: "home",
+  },
   {
     id: "about",
     label: "About",
@@ -56,18 +64,18 @@ const dockItems: DockItemConfig[] = [
     sectionId: "skills",
   },
   {
-    id: "github",
-    label: "GitHub",
-    icon: FaGithub,
-    href: profile.githubUrl,
-    external: true,
+    id: "credentials",
+    label: "Education & Certs",
+    icon: GraduationCap,
+    href: "/#credentials",
+    sectionId: "credentials",
   },
   {
-    id: "linkedin",
-    label: "LinkedIn",
-    icon: FaLinkedin,
-    href: profile.linkedinUrl,
-    external: true,
+    id: "contact",
+    label: "Contact",
+    icon: Mail,
+    href: "/#contact",
+    sectionId: "contact",
   },
   {
     id: "cmdk",
@@ -251,7 +259,7 @@ export function FloatingDock() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("home");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -279,17 +287,17 @@ export function FloatingDock() {
       const docHeight = document.documentElement.scrollHeight;
 
       if (scrollY < 40) {
-        setActiveSection("");
+        setActiveSection("home");
         return;
       }
 
       if (vh + scrollY >= docHeight - 40) {
-        setActiveSection("skills");
+        setActiveSection("contact");
         return;
       }
 
       const anchorY = vh * 0.35;
-      let current = "";
+      let current = "home";
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -299,13 +307,7 @@ export function FloatingDock() {
         }
       }
 
-      setActiveSection(
-        current === "home"
-          ? ""
-          : current === "credentials" || current === "contact"
-            ? "skills"
-            : current
-      );
+      setActiveSection(current);
     };
 
     const scheduleUpdate = () => {
