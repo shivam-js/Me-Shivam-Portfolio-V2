@@ -251,6 +251,7 @@ function DockIcon({
 
 export function FloatingDock() {
   const mouseX = useMotionValue(Infinity);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
@@ -273,30 +274,74 @@ export function FloatingDock() {
     }
 
     const sectionIds = ["home", "about", "projects", "skills", "credentials", "contact"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          const id = visible[0].target.id;
-          if (id === "credentials" || id === "contact") {
-            setActiveSection("about");
-          } else {
-            setActiveSection(id);
-          }
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY < 40) {
+        setActiveSection("home");
+        return;
+      }
+
+      if (vh + scrollY >= docHeight - 40) {
+        setActiveSection("about");
+        return;
+      }
+
+      const anchorY = vh * 0.35;
+      let current = "home";
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= anchorY) {
+          current = id;
         }
-      },
-      { rootMargin: "-30% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      setActiveSection(
+        current === "credentials" || current === "contact" ? "about" : current
+      );
+    };
 
-    return () => observer.disconnect();
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, [pathname]);
+
+  // Keep the active section indicator visible inside the horizontally scrollable mobile dock
+  useEffect(() => {
+    if (isDesktop || !scrollRef.current) return;
+    const container = scrollRef.current;
+    const activeEl = container.querySelector<HTMLElement>(
+      `[data-dock-section="${activeSection}"]`
+    );
+    if (!activeEl) return;
+
+    const targetLeft =
+      activeEl.offsetLeft - container.clientWidth / 2 + activeEl.offsetWidth / 2;
+
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  }, [activeSection, isDesktop]);
 
   const handleToggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -333,10 +378,17 @@ export function FloatingDock() {
           borderColor: "var(--dock-border)",
         }}
       >
-        <div className="no-scrollbar flex h-full w-full items-end overflow-x-auto overflow-y-hidden touch-pan-x [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] sm:w-auto sm:overflow-visible sm:[mask-image:none]">
+        <div
+          ref={scrollRef}
+          className="no-scrollbar flex h-full w-full items-end overflow-x-auto overflow-y-hidden touch-pan-x [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] sm:w-auto sm:overflow-visible sm:[mask-image:none]"
+        >
           <div className="flex h-full w-max items-end gap-1 px-4 pb-2 sm:gap-1.5 sm:px-3">
             {dockItems.map((item) => (
-              <div key={item.id} className="flex shrink-0 items-center">
+              <div
+                key={item.id}
+                data-dock-section={item.sectionId}
+                className="flex shrink-0 items-center"
+              >
                 {item.separatorBefore && (
                   <span
                     aria-hidden="true"
