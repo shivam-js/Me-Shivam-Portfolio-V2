@@ -15,6 +15,7 @@ import {
   Wrench,
   Mail,
   GraduationCap,
+  X,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { profile, projects } from "@/lib/data";
@@ -56,7 +57,17 @@ export function CommandPalette() {
       onOpenChange={setOpen}
       label="Global Command Menu"
     >
-      <Command.Input placeholder="Jump to project, section, or action..." />
+      <div className="flex items-center border-b border-border pr-3">
+        <Command.Input placeholder="Jump to project, section, or action..." />
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Close search"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-elevated hover:text-ink"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
       <Command.List>
         <Command.Empty>No matching commands found.</Command.Empty>
 
